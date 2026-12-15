@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
 
     /* ArgumentParsing Parse CLI Arguments */
 
-    if ( argc != 4 || (!strcmp(argv[3],"camera") && !strcmp(argv[3],"emulator")) ){
+    if ( argc != 4 ){
         std::cout << "Usage :" << argv[0] << " <server_ip_address> <events by image> <experiment_id> " << std::endl;
         return 0;
     }
@@ -143,6 +143,7 @@ int main(int argc, char* argv[]) {
 
             pthread_mutex_lock(&imshow_events_mutex);
             cv::imshow("Events", events_image);
+            cv::Mat events_frame = events_image.clone();
             events_image = cv::Mat(180, 240, CV_8UC3, cv::Scalar(139, 139, 139));
             pthread_mutex_unlock(&imshow_events_mutex);
 
@@ -158,7 +159,7 @@ int main(int argc, char* argv[]) {
             std::string frame_str = ss.str();
 
             cv::imwrite(folder_corners + "/corners_" + frame_str + ".png", corners_image);
-            cv::imwrite(folder_events + "/events_" + frame_str + ".png", events_image);
+            cv::imwrite(folder_events + "/events_" + frame_str + ".png", events_frame);
 
 
             frame_counter++;

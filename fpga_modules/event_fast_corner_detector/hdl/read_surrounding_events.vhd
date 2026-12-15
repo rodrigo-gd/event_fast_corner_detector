@@ -333,21 +333,24 @@ begin
 
       n_read_data_array(0) <= unsigned(m_dina_1);
       n_read_data_array(1) <= unsigned(m_dinb_1);
-      n_read_data_array(2) <= unsigned(m  -- Users to add ports here
-                                       if (c_data_index = 0) then
-                                         n_sel_circle <= '0';
-                                       elsif (c_data_index = inner_circle_length + 4) then
-                                         n_sel_circle <= '1';
-                                       elsif (c_data_index = inner_circle_length + outer_circle_length - 4) then
-                                         n_write_flag <= '0';
-                                       elsif (c_data_index = inner_circle_length + outer_circle_length) then
-                                         n_valid_read <= '0';
-                                         n_data_index <= 0;
-                                       end if;
+      n_read_data_array(2) <= unsigned(m_dina_2);
+      n_read_data_array(3) <= unsigned(m_dinb_2);
+    end if;
 
-                                       end process;
+    if (c_data_index = 0) then
+      n_sel_circle <= '0';
+    elsif (c_data_index = inner_circle_length + 4) then
+      n_sel_circle <= '1';
+    elsif (c_data_index = inner_circle_length + outer_circle_length - 4) then
+      n_write_flag <= '0';
+    elsif (c_data_index = inner_circle_length + outer_circle_length) then
+      n_valid_read <= '0';
+      n_data_index <= 0;
+    end if;
 
-                                       end Behavioral;
+  end process;
+
+end Behavioral;
 
 
 
