@@ -74,9 +74,7 @@ int main() {
         std::istringstream iss(line);
         double timestamp;
         int x, y, pol;
-        int i;
 
-        i++;
 
         if (!(iss >> timestamp >> x >> y >> pol)) {
             std::cerr << "Error reading line: " << line << std::endl;

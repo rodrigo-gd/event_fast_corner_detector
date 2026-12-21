@@ -114,7 +114,7 @@ int main(int argc, char **argv) {
      * Parses mode selection: "camera" or "emulator"
      */
 
-    if ( argc != 3 || (!strcmp(argv[1],"camera") && !strcmp(argv[1],"emulator")) ){
+    if ( argc != 3 || (strcmp(argv[1],"camera") && strcmp(argv[1],"emulator")) ){
         std::cout << "Usage : sudo " << argv[0] << " <camera/emulator> <experiment_id> " << std::endl;
         return 0;
     }
@@ -282,7 +282,7 @@ int main(int argc, char **argv) {
         else if (sig == SIGINT){
             pthread_cancel(thrd_server_events_id);
             pthread_cancel(thrd_server_corners_id);
-            if(mode == "camera") pthread_cancel(thrd_camera_driver_id);
+            if(!strcmp(mode, "camera")) pthread_cancel(thrd_camera_driver_id);
             else pthread_cancel(thrd_camera_emulator_id);
             keep_running = 0;
         }
@@ -300,7 +300,7 @@ int main(int argc, char **argv) {
     std::cout << "server events thread joined\n";
     pthread_join(thrd_server_corners_id, nullptr);
     std::cout << "server corners thread joined\n";
-    if(mode == "camera") pthread_join(thrd_camera_driver_id, nullptr);
+    if(!strcmp(mode, "camera")) pthread_join(thrd_camera_driver_id, nullptr);
     else pthread_join(thrd_camera_emulator_id, nullptr);
     std::cout << "camera thread joined\n";
 

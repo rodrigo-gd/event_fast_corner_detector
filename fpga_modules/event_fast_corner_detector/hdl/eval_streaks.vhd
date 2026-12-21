@@ -98,7 +98,7 @@ begin
     if (rising_edge (clk)) then
       if(rst = '0') then
         c_state        <= IDLE;
-        c_found_corner <= '1';
+        c_found_corner <= '0';
       else
         c_state        <= n_state;
         c_found_corner <= n_found_corner;

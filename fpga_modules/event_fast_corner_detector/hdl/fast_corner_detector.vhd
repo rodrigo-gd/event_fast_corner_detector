@@ -57,11 +57,11 @@ entity fast_corner_detector is
 
   generic (sensor_width            : integer := 240;
            sensor_height           : integer := 180;
-           inner_circle_length     : integer := 16,
-           outer_circle_length     : integer := 20,
-           min_inner_streak_length : integer := 3,
-           max_inner_streak_length : integer := 6,
-           min_outer_streak_length : integer := 4,
+           inner_circle_length     : integer := 16;
+           outer_circle_length     : integer := 20;
+           min_inner_streak_length : integer := 3;
+           max_inner_streak_length : integer := 6;
+           min_outer_streak_length : integer := 4;
            max_outer_streak_length : integer := 8
            );
 

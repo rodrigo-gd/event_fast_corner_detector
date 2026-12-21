@@ -1,0 +1,11 @@
+file=events.txt
+events=71324510 duration_s=59.77 mean_rate_keps=1193.4 inside=66568353
+peak_rate_meps 1ms=3.83 10ms=3.49
+corners dual=3010043 (4.22%) single=1620171 (2.27%) rtl=1621938 (2.27%)
+exact  single_vs_dual: recall=37.82% precision=70.26% ratio=0.538
+exact  rtl_vs_dual:    recall=37.82% precision=70.19% ratio=0.539
+exact  rtl_vs_single:  recall=100.00% precision=99.89%
+exact  rtl_c5dad90_vs_single: corners=1660864 recall=100.00% precision=97.55%
+tol r=1 T=1ms  single_vs_dual: recall=44.20% precision=78.32% | rtl_vs_dual: recall=44.20% precision=78.26%
+tol r=3 T=5ms  single_vs_dual: recall=67.68% precision=92.17% | rtl_vs_dual: recall=67.71% precision=92.12%
+tol r=5 T=10ms  single_vs_dual: recall=87.22% precision=97.89% | rtl_vs_dual: recall=87.24% precision=97.85%

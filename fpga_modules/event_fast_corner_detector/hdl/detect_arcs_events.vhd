@@ -42,11 +42,11 @@ use work.pkg_types.all;
 ----------------------------------------------------------------------------------
 entity detect_arcs_events is
   generic (
-    inner_circle_length     : integer := 16,
-    outer_circle_length     : integer := 20,
-    min_inner_streak_length : integer := 3,
-    max_inner_streak_length : integer := 6,
-    min_outer_streak_length : integer := 4,
+    inner_circle_length     : integer := 16;
+    outer_circle_length     : integer := 20;
+    min_inner_streak_length : integer := 3;
+    max_inner_streak_length : integer := 6;
+    min_outer_streak_length : integer := 4;
     max_outer_streak_length : integer := 8
     );
   port (
@@ -225,7 +225,7 @@ architecture Behavioral of detect_arcs_events is
   begin
 
     for i in start_idx downto end_idx loop
-      if input_vec(i) < mid_point then
+      if input_vec(i) <= mid_point then
         min_upper_idx_vector_candidates_array(i) := input_vec(i);
       else
         min_upper_idx_vector_candidates_array(i) := 0;
